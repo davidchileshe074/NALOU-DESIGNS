@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | NALOU DESIGNS</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .contact-section { padding: 150px 0; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+        .contact-info-box { margin-bottom: 40px; }
+        .contact-info-box h3 { font-size: 1.5rem; margin-bottom: 15px; color: var(--gold); }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--light-gray);
+            background: var(--white);
+            outline: none;
+        }
+        .contact-form textarea { height: 150px; }
+        @media (max-width: 768px) {
+            .contact-section { padding: 120px 0 70px; }
+            .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+        }
+    </style>
+</head>
+<body class="inner-page">
+
+    <!-- Sticky Navbar -->
+    <nav id="main-nav" class="navbar navbar-scrolled">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html" aria-label="NALOU DESIGNS home">
+                    <img src="Assets/logo.png" alt="NALOU DESIGNS logo">
+                    <span>NALOU <span class="text-gold">DESIGNS</span></span>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li class="dropdown">
+                    <a href="#">Categories <span class="material-symbols-outlined nav-dropdown-arrow">expand_more</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="shop.html?category=t-shirts">T-Shirts</a></li>
+                        <li><a href="shop.html?category=shirts">Shirts</a></li>
+                        <li><a href="shop.html?category=trousers">Trousers</a></li>
+                        <li><a href="shop.html?category=shoes">Sneakers</a></li>
+                        <li><a href="shop.html?category=jerseys">Jerseys</a></li>
+                        <li><a href="shop.html?category=sweaters">Sweaters & Hoodies</a></li>
+                    </ul>
+                </li>
+                <li><a href="shop.html?filter=trending">New Arrivals</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="#" id="search-btn"><span class="material-symbols-outlined">search</span></a>
+                <a href="shop.html?filter=wishlist" class="wishlist-icon"><span class="material-symbols-outlined">favorite</span><span id="wishlist-count">0</span></a>
+                <a href="cart.html" class="cart-icon"><span class="material-symbols-outlined">shopping_bag</span><span id="cart-count">0</span></a>
+                <div class="mobile-toggle" id="mobile-toggle">
+                    <span class="material-symbols-outlined hamburger-icon">menu</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="contact-section container">
+        <div class="section-header">
+            <h2>Get In Touch</h2>
+            <p>We'd love to hear from you. Visit our store or reach out online.</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-details">
+                <div class="contact-info-box">
+                    <h3>Visit Us</h3>
+                    <p>Mususu Kalenga Building, Second Floor Room 17R,<br>Freedom Way, Lusaka, Zambia</p>
+                </div>
+                <div class="contact-info-box">
+                    <h3>Call Us</h3>
+                    <p>+260 974475720</p>
+                </div>
+                <div class="contact-info-box">
+                    <h3>Email Us</h3>
+                    <p>naloudesigns2001@gmail.com</p>
+                </div>
+                <div class="contact-info-box">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons" style="margin-top: 15px;">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.tiktok.com/@nalou.designs"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form>
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <input type="text" placeholder="Subject">
+                    <textarea placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer section-padding bg-black">
+        <div class="container text-center">
+            <p>&copy; 2026 NALOU DESIGNS. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/260974475720" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <div id="scroll-top">
+        <span class="material-symbols-outlined">arrow_upward</span>
+    </div>
+
+    <script src="js/cart.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/mobile-nav.js"></script>
+</body>
+</html>

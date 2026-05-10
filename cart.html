@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | NALOU DESIGNS</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .cart-section { padding: 150px 0; min-height: 80vh; }
+        .cart-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+        .cart-table th { text-align: left; padding: 20px; border-bottom: 2px solid var(--light-gray); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+        .cart-table td { padding: 20px; border-bottom: 1px solid var(--light-gray); }
+        .cart-item-info { display: flex; align-items: center; gap: 20px; }
+        .cart-item-info img { width: 80px; height: 100px; object-fit: cover; }
+        .cart-qty { display: flex; align-items: center; gap: 10px; }
+        .cart-qty button { width: 30px; height: 30px; border: 1px solid var(--light-gray); background: none; cursor: pointer; }
+        .remove-item { color: #ff4d4d; cursor: pointer; font-size: 0.9rem; }
+        
+        .cart-summary { background: var(--light-gray); padding: 40px; border-radius: 5px; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 15px; }
+        .summary-total { margin-top: 20px; padding-top: 20px; border-top: 2px solid #ddd; font-weight: 700; font-size: 1.2rem; }
+        .cart-summary-layout { display: grid; grid-template-columns: 1fr minmax(280px, 400px); gap: 60px; }
+        @media (max-width: 768px) {
+            .cart-section { padding: 120px 0 70px; }
+            .cart-content-scroll { width: 100%; overflow-x: auto; }
+            .cart-table { min-width: 640px; }
+            .cart-summary-layout { grid-template-columns: 1fr; gap: 30px; }
+            .cart-summary { padding: 28px 22px; }
+        }
+        @media (max-width: 480px) {
+            .cart-table th,
+            .cart-table td { padding: 14px 12px; }
+            .cart-item-info { gap: 12px; }
+            .cart-item-info img { width: 64px; height: 82px; }
+        }
+    </style>
+</head>
+<body class="inner-page">
+
+    <!-- Sticky Navbar -->
+    <nav id="main-nav" class="navbar navbar-scrolled">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html" aria-label="NALOU DESIGNS home">
+                    <img src="Assets/logo.png" alt="NALOU DESIGNS logo">
+                    <span>NALOU <span class="text-gold">DESIGNS</span></span>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li class="dropdown">
+                    <a href="#">Categories <span class="material-symbols-outlined nav-dropdown-arrow">expand_more</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="shop.html?category=t-shirts">T-Shirts</a></li>
+                        <li><a href="shop.html?category=shirts">Shirts</a></li>
+                        <li><a href="shop.html?category=trousers">Trousers</a></li>
+                        <li><a href="shop.html?category=shoes">Sneakers</a></li>
+                        <li><a href="shop.html?category=jerseys">Jerseys</a></li>
+                        <li><a href="shop.html?category=sweaters">Sweaters & Hoodies</a></li>
+                    </ul>
+                </li>
+                <li><a href="shop.html?filter=trending">New Arrivals</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="#" id="search-btn"><span class="material-symbols-outlined">search</span></a>
+                <a href="shop.html?filter=wishlist" class="wishlist-icon"><span class="material-symbols-outlined">favorite</span><span id="wishlist-count">0</span></a>
+                <a href="cart.html" class="cart-icon"><span class="material-symbols-outlined">shopping_bag</span><span id="cart-count">0</span></a>
+                <div class="mobile-toggle" id="mobile-toggle">
+                    <span class="material-symbols-outlined hamburger-icon">menu</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="cart-section container">
+        <div class="section-header">
+            <h2>Your Shopping Bag</h2>
+        </div>
+
+        <div id="cart-content">
+            <div class="cart-content-scroll">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-items">
+                        <!-- Cart items will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="cart-summary-layout">
+                <div></div>
+                <div class="cart-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row"><span>Subtotal</span><span id="subtotal">ZMW 0.00</span></div>
+                    <div class="summary-row"><span>Shipping</span><span>ZMW 50.00</span></div>
+                    <div class="summary-total summary-row"><span>Total</span><span id="total">ZMW 0.00</span></div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 30px;" onclick="checkoutWhatsApp()">Checkout via WhatsApp</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="empty-cart" style="display: none; text-align: center; padding: 100px 0;">
+            <span class="material-symbols-outlined" style="font-size: 4rem; color: var(--light-gray); margin-bottom: 20px;">shopping_bag</span>
+            <h3>Your bag is empty</h3>
+            <p style="margin-bottom: 30px;">Looks like you haven't added anything yet.</p>
+            <a href="shop.html" class="btn btn-gold">Start Shopping</a>
+        </div>
+    </section>
+
+    <a href="https://wa.me/260974475720" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <div id="scroll-top">
+        <span class="material-symbols-outlined">arrow_upward</span>
+    </div>
+
+    <script src="js/cart.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/mobile-nav.js"></script>
+    <script>
+        function renderCart() {
+            const itemsContainer = document.getElementById('cart-items');
+            const cartContent = document.getElementById('cart-content');
+            const emptyCart = document.getElementById('empty-cart');
+            
+            if (cart.length === 0) {
+                cartContent.style.display = 'none';
+                emptyCart.style.display = 'block';
+                return;
+            }
+
+            itemsContainer.innerHTML = cart.map(item => `
+                <tr>
+                    <td>
+                        <div class="cart-item-info">
+                            <img src="${item.image}" alt="${item.name}">
+                            <div>
+                                <h4>${item.name}</h4>
+                                <small>Size: M</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>ZMW ${item.price.toLocaleString()}</td>
+                    <td>
+                        <div class="cart-qty">
+                            <button onclick="updateQty(${item.id}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="updateQty(${item.id}, 1)">+</button>
+                        </div>
+                    </td>
+                    <td>ZMW ${(item.price * item.quantity).toLocaleString()}</td>
+                    <td><span class="material-symbols-outlined remove-item" onclick="removeItem(${item.id})">delete</span></td>
+                </tr>
+            `).join('');
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('subtotal').innerText = `ZMW ${subtotal.toLocaleString()}`;
+            document.getElementById('total').innerText = `ZMW ${(subtotal + 50).toLocaleString()}`;
+        }
+
+        function updateQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity < 1) item.quantity = 1;
+                saveCart();
+                renderCart();
+                updateCartCount();
+            }
+        }
+
+        function removeItem(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+            renderCart();
+            updateCartCount();
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) return;
+            const lines = cart.map(item => `${item.quantity} x ${item.name} - ZMW ${(item.price * item.quantity).toLocaleString()}`);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const message = [
+                'Hello NALOU DESIGNS, I would like to order:',
+                '',
+                ...lines,
+                '',
+                `Total: ZMW ${(subtotal + 50).toLocaleString()}`
+            ].join('\n');
+            window.open(`https://wa.me/260974475720?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderCart);
+    </script>
+</body>
+</html>
